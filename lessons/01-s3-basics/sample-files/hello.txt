@@ -1,0 +1,2 @@
+Hello from Floci S3!
+This sample text file is used in Lesson 01 to practice single-file S3 uploads, metadata inspection, streaming to stdout, and downloads.
