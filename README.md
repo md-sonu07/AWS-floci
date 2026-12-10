@@ -19,10 +19,10 @@ floci aws stop --remove                # stop floci
 
 ## Lessons
 
-- **01 S3 Basics:** [README](lessons/01-s3-basics/README.md) · [s3-commands.md](lessons/01-s3-basics/s3-commands.md)
-- **02 DynamoDB:** planned
-- **03 SQS & SNS:** planned
-- **04 Lambda:** planned
+- **01-s3:** [README](lessons/01-s3/README.md) · [tasks.md](lessons/01-s3/tasks.md) · [commands.md](lessons/01-s3/commands.md)
+- **02-dynamodb:** planned
+- **03-sqs-sns:** planned
+- **04-lambda:** planned
 
 ## Parts & Flags Explained
 

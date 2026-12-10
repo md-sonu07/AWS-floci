@@ -24,13 +24,13 @@ aws s3 rb s3://learning-s3-bucket --force             # delete bucket and files
 ## 3. Upload
 
 ```sh
-aws s3 cp sample-files/hello.txt s3://learning-s3-bucket/hello.txt              # upload one file
-aws s3 cp sample-files/hello.txt s3://learning-s3-bucket/docs/greeting.txt      # upload and rename
+aws s3 cp upload/hello.txt s3://learning-s3-bucket/hello.txt              # upload one file
+aws s3 cp upload/hello.txt s3://learning-s3-bucket/docs/greeting.txt      # upload and rename
 echo "hi" | aws s3 cp - s3://learning-s3-bucket/quick.txt                       # upload from stdin
-aws s3 cp sample-files/ s3://learning-s3-bucket/backup/ --recursive             # upload folder (all)
-aws s3 sync sample-files/ s3://learning-s3-bucket/backup/                       # sync changed files
-aws s3 sync sample-files/ s3://learning-s3-bucket/backup/ --dryrun              # preview sync
-aws s3 sync sample-files/ s3://learning-s3-bucket/backup/ --delete              # mirror folder
+aws s3 cp upload/ s3://learning-s3-bucket/backup/ --recursive             # upload folder (all)
+aws s3 sync upload/ s3://learning-s3-bucket/backup/                       # sync changed files
+aws s3 sync upload/ s3://learning-s3-bucket/backup/ --dryrun              # preview sync
+aws s3 sync upload/ s3://learning-s3-bucket/backup/ --delete              # mirror folder
 ```
 
 ## 4. List & Info
@@ -46,9 +46,9 @@ aws s3api head-object --bucket learning-s3-bucket --key hello.txt               
 
 ```sh
 aws s3 cp s3://learning-s3-bucket/hello.txt -                                   # print file content
-aws s3 cp s3://learning-s3-bucket/hello.txt downloads/hello.txt                 # download one file
-aws s3 cp s3://learning-s3-bucket/backup/ downloads/backup/ --recursive         # download folder
-aws s3 sync s3://learning-s3-bucket/backup/ downloads/backup/                   # sync folder down
+aws s3 cp s3://learning-s3-bucket/hello.txt download/hello.txt                 # download one file
+aws s3 cp s3://learning-s3-bucket/backup/ download/backup/ --recursive         # download folder
+aws s3 sync s3://learning-s3-bucket/backup/ download/backup/                   # sync folder down
 ```
 
 ## 6. Copy & Move

@@ -21,30 +21,25 @@ if [[ ! "${AWS_ENDPOINT_URL:-}" =~ ^https?://(localhost|127\.0\.0\.1|localhost\.
 fi
 
 echo "============================================================"
-echo "Step 3: List Objects, Inspect Metadata & Download Files"
+echo "Step 4: Delete Bucket (s3://$BUCKET)"
 echo "Endpoint: $AWS_ENDPOINT_URL"
 echo "============================================================"
 
-echo "Listing all objects recursively:"
-echo "Running: aws s3 ls s3://$BUCKET/ --recursive --human-readable --summarize"
-aws s3 ls "s3://$BUCKET/" --recursive --human-readable --summarize
+if ! aws s3api head-bucket --bucket "$BUCKET" >/dev/null 2>&1; then
+  echo "Bucket 's3://$BUCKET' does not exist — nothing to clean up."
+  exit 0
+fi
+
+echo "Deleting a single object (hello.txt):"
+echo "Running: aws s3 rm s3://$BUCKET/hello.txt"
+aws s3 rm "s3://$BUCKET/hello.txt"
 
 echo ""
-echo "Inspecting low-level object metadata for hello.txt:"
-echo "Running: aws s3api head-object --bucket $BUCKET --key hello.txt"
-aws s3api head-object --bucket "$BUCKET" --key hello.txt
+echo "Removing bucket and all remaining objects:"
+echo "Running: aws s3 rb s3://$BUCKET --force"
+aws s3 rb "s3://$BUCKET" --force
 
 echo ""
-echo "Streaming hello.txt content directly to terminal:"
-echo "Running: aws s3 cp s3://$BUCKET/hello.txt -"
-aws s3 cp "s3://$BUCKET/hello.txt" -
-
-echo ""
-echo "Downloading hello.txt and profile.json into downloads/:"
-mkdir -p downloads
-aws s3 cp "s3://$BUCKET/hello.txt" downloads/hello.txt
-aws s3 cp "s3://$BUCKET/profile.json" downloads/profile.json
-
-echo ""
-echo "Downloaded files in $LESSON_DIR/downloads:"
-ls -lh downloads/
+echo "Remaining buckets:"
+echo "Running: aws s3 ls"
+aws s3 ls
