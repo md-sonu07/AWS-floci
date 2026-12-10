@@ -23,3 +23,23 @@ floci aws stop --remove                # stop floci
 - **02 DynamoDB:** planned
 - **03 SQS & SNS:** planned
 - **04 Lambda:** planned
+
+## Parts & Flags Explained
+
+| Part / Flag | Meaning |
+| --- | --- |
+| `floci aws` | Target local AWS emulator |
+| `start` | Start emulator container |
+| `--detach` | Run container in background |
+| `wait` | Pause until ready |
+| `--timeout 2m` | Stop waiting after 2 minutes |
+| `eval "$(...)"` | Run printed `export` lines in shell |
+| `env -o text` | Print env vars as plain text |
+| `echo "$AWS_ENDPOINT_URL"` | Show active AWS endpoint URL |
+| `status` | Show container health and version |
+| `logs` | Show emulator server logs |
+| `--tail 50` | Show last 50 log lines |
+| `reset` | Delete all data, keep container running |
+| `stop` | Stop emulator container |
+| `--remove` | Also delete stopped container |
+| `--persist ./floci-data` | Save data to local folder |

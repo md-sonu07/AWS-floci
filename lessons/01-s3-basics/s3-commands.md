@@ -76,6 +76,58 @@ aws s3api put-bucket-versioning --bucket learning-s3-bucket --versioning-configu
 aws s3api get-bucket-versioning --bucket learning-s3-bucket                      # check versioning
 ```
 
+## 9. Parts & Flags Explained
+
+### Floci & Shell
+
+| Part / Flag                  | Meaning                               |
+| ---------------------------- | ------------------------------------- |
+| `floci aws`                | Target local AWS emulator             |
+| `start`                    | Start emulator container              |
+| `--detach`                 | Run container in background           |
+| `wait`                     | Pause until container is ready        |
+| `--timeout 2m`             | Stop waiting after 2 minutes          |
+| `eval "$(...)"`            | Run printed `export` lines in shell |
+| `env -o text`              | Print env vars as plain text          |
+| `echo "$AWS_ENDPOINT_URL"` | Show active AWS endpoint URL          |
+| `\|`                        | Send left output to right command     |
+
+### AWS & S3 Actions
+
+| Part / Action             | Meaning                                              |
+| ------------------------- | ---------------------------------------------------- |
+| `aws`                   | AWS CLI tool                                         |
+| `s3`                    | Simple high-level S3 commands                        |
+| `s3api`                 | Low-level S3 API commands                            |
+| `mb`                    | **M**ake **b**ucket (create)             |
+| `ls`                    | **L**i**s**t buckets or files            |
+| `rb`                    | **R**emove **b**ucket (delete)           |
+| `cp`                    | **C**o**p**y (upload, download, or copy) |
+| `sync`                  | Copy only new or changed files                       |
+| `mv`                    | **M**o**v**e or rename files             |
+| `rm`                    | **R**e**m**ove (delete) files            |
+| `presign`               | Make temporary download URL                          |
+| `head-bucket`           | Check if bucket exists                               |
+| `head-object`           | Show file metadata (size, type, ETag)                |
+| `put-bucket-versioning` | Turn versioning on or off                            |
+| `get-bucket-versioning` | Check versioning status                              |
+
+### Flags & Symbols
+
+| Flag / Symbol                                 | Meaning                                   |
+| --------------------------------------------- | ----------------------------------------- |
+| `s3://...`                                  | S3 bucket or file address                 |
+| `-`                                         | Terminal input (stdin) or output (stdout) |
+| `--force`                                   | Delete bucket even if not empty           |
+| `--recursive`                               | Include all nested files/folders          |
+| `--dryrun`                                  | Preview action without making changes     |
+| `--delete`                                  | Remove target files missing from source   |
+| `--human-readable`                          | Show sizes as KB / MB / GB                |
+| `--bucket <name>`                           | Bucket name for `s3api`                 |
+| `--key <path>`                              | File path inside bucket for `s3api`     |
+| `--expires-in 3600`                         | Link valid for 3600 seconds (1 hour)      |
+| `--versioning-configuration Status=Enabled` | Enable keeping old file versions          |
+
 ## Rule
 
 No `aws s3 cd`. Always use `s3://bucket-name/`.
