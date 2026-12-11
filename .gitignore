@@ -1,0 +1,82 @@
+# Learning tracker: remove or comment out a topic line (or phase block)
+# as you finish it so Git tracks your completed work one by one.
+
+# Local & OS files
+.DS_Store
+floci-data/
+**/.state.env
+**/*.pem
+Phase-02/05-S3/Download/*
+Phase-06/30-AWS-CDK/demo-cdk/
+Phase-07/35-Lambda/fn.zip
+Phase-07/35-Lambda/out.json
+
+# Phase-01: Cloud Infrastructure
+Phase-01/README.md
+Phase-01/01-IAM/
+Phase-01/02-VPC/
+Phase-01/03-EC2/
+Phase-01/04-EBS/
+
+# Phase-02: Database & Storage
+Phase-02/README.md
+Phase-02/05-S3/
+Phase-02/06-RDS/
+Phase-02/07-DynamoDB/
+Phase-02/08-ElastiCache/
+Phase-02/09-EFS/
+
+# Phase-03: Networking & Security
+Phase-03/README.md
+Phase-03/10-Route-53/
+Phase-03/11-ACM/
+Phase-03/12-CloudFront/
+Phase-03/13-WAF/
+Phase-03/14-Shield/
+Phase-03/15-Secrets-Manager/
+Phase-03/16-NAT-Gateway/
+
+# Phase-04: Scaling & Monitoring
+Phase-04/README.md
+Phase-04/17-ELB/
+Phase-04/18-EC2-Auto-Scaling/
+Phase-04/19-Aurora/
+Phase-04/20-CloudWatch/
+Phase-04/21-CloudTrail/
+
+# Phase-05: Docker & Kubernetes
+Phase-05/README.md
+Phase-05/22-ECR/
+Phase-05/23-ECS/
+Phase-05/24-Fargate/
+Phase-05/25-EKS/
+
+# Phase-06: DevOps & CI/CD
+Phase-06/README.md
+Phase-06/26-CodePipeline/
+Phase-06/27-CodeBuild/
+Phase-06/28-CodeDeploy/
+Phase-06/29-CloudFormation/
+Phase-06/30-AWS-CDK/
+Phase-06/31-Systems-Manager/
+
+# Phase-07: Microservices & Messaging
+Phase-07/README.md
+Phase-07/32-SQS/
+Phase-07/33-SNS/
+Phase-07/34-SES/
+Phase-07/35-Lambda/
+Phase-07/36-API-Gateway/
+Phase-07/37-EventBridge/
+Phase-07/38-Step-Functions/
+Phase-07/39-MSK/
+
+# Phase-08: AI & Data Engineering
+Phase-08/README.md
+Phase-08/40-Bedrock/
+Phase-08/41-SageMaker-AI/
+Phase-08/42-Textract/
+Phase-08/43-Rekognition/
+Phase-08/44-Glue/
+Phase-08/45-Athena/
+Phase-08/46-Redshift/
