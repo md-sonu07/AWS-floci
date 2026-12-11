@@ -12,8 +12,8 @@ Phase-07/35-Lambda/fn.zip
 Phase-07/35-Lambda/out.json
 
 # Phase-01: Cloud Infrastructure
-Phase-01/README.md
-Phase-01/01-IAM/
+# Phase-01/README.md
+# Phase-01/01-IAM/
 Phase-01/02-VPC/
 Phase-01/03-EC2/
 Phase-01/04-EBS/
