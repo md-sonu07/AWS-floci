@@ -1,5 +1,7 @@
 # AWS Floci
 
+Setup: [Install](Setup/README.md) · [Start & Stop](Setup/Start-Stop.md) · [Troubleshooting](Setup/Troubleshooting.md)
+
 ## Daily Commands
 
 ```sh
