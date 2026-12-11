@@ -42,14 +42,14 @@ Open `http://localhost:4566` → **Compute**
 
 ## Parts & Flags Explained
 
-| Part / Flag | Meaning |
-| --- | --- |
-| `./...sh` | Run a shell script |
-| `eval "$(floci aws env -o text)"` | Connect terminal to Floci |
-| `aws ec2` | EC2 & VPC CLI commands |
-| `create-vpc` | Create virtual private network |
-| `--cidr-block` | IP address range (`10.0.0.0/16`) |
-| `create-subnet` | Split VPC into IP block |
-| `describe-vpcs` | Show VPC details |
-| `delete-vpc` | Delete empty VPC |
-| `--query` / `--output text` | Extract one plain ID |
+| Part / Flag                         | Meaning                            |
+| ----------------------------------- | ---------------------------------- |
+| `./...sh`                         | Run a shell script                 |
+| `eval "$(floci aws env -o text)"` | Connect terminal to Floci          |
+| `aws ec2`                         | EC2 & VPC CLI commands             |
+| `create-vpc`                      | Create virtual private network     |
+| `--cidr-block`                    | IP address range (`10.0.0.0/16`) |
+| `create-subnet`                   | Split VPC into IP block            |
+| `describe-vpcs`                   | Show VPC details                   |
+| `delete-vpc`                      | Delete empty VPC                   |
+| `--query` / `--output text`     | Extract one plain ID               |

@@ -9,6 +9,7 @@ Do each task in order.
 **What to do:** Point your terminal to local Floci and open the VPC folder.
 
 **How to do:**
+
 ```sh
 eval "$(floci aws env -o text)"             # connect terminal
 echo "$AWS_ENDPOINT_URL"                    # verify local url
@@ -24,12 +25,14 @@ cd Phase-01/02-VPC      # open topic folder
 **What to do:** Create a VPC with CIDR `10.0.0.0/16` and tag it `learning-vpc`.
 
 **How to do:**
+
 ```sh
 VPC_ID=$(aws ec2 create-vpc --cidr-block 10.0.0.0/16 --query 'Vpc.VpcId' --output text)  # create vpc
 aws ec2 create-tags --resources "$VPC_ID" --tags Key=Name,Value=learning-vpc             # tag vpc
 ```
 
 **Check:**
+
 ```sh
 aws ec2 describe-vpcs --vpc-ids "$VPC_ID"   # inspect vpc
 ```
@@ -41,12 +44,14 @@ aws ec2 describe-vpcs --vpc-ids "$VPC_ID"   # inspect vpc
 **What to do:** Create a public subnet (`10.0.1.0/24`) and a private subnet (`10.0.2.0/24`).
 
 **How to do:**
+
 ```sh
 PUB_SUBNET_ID=$(aws ec2 create-subnet --vpc-id "$VPC_ID" --cidr-block 10.0.1.0/24 --query 'Subnet.SubnetId' --output text)   # public subnet
 PRIV_SUBNET_ID=$(aws ec2 create-subnet --vpc-id "$VPC_ID" --cidr-block 10.0.2.0/24 --query 'Subnet.SubnetId' --output text)  # private subnet
 ```
 
 **Check:**
+
 ```sh
 aws ec2 describe-subnets --filters "Name=vpc-id,Values=$VPC_ID"  # list vpc subnets
 ```
@@ -58,6 +63,7 @@ aws ec2 describe-subnets --filters "Name=vpc-id,Values=$VPC_ID"  # list vpc subn
 **What to do:** Attach an IGW to the VPC, add a `0.0.0.0/0` route, and link the public subnet.
 
 **How to do:**
+
 ```sh
 IGW_ID=$(aws ec2 create-internet-gateway --query 'InternetGateway.InternetGatewayId' --output text)  # create igw
 aws ec2 attach-internet-gateway --vpc-id "$VPC_ID" --internet-gateway-id "$IGW_ID"                   # attach igw
@@ -67,6 +73,7 @@ ASSOC_ID=$(aws ec2 associate-route-table --route-table-id "$RTB_ID" --subnet-id 
 ```
 
 **Check:**
+
 ```sh
 aws ec2 describe-route-tables --route-table-ids "$RTB_ID"  # inspect routes
 ```
@@ -78,6 +85,7 @@ aws ec2 describe-route-tables --route-table-ids "$RTB_ID"  # inspect routes
 **What to do:** Create `web-sg` and allow HTTP (`80`) and SSH (`22`).
 
 **How to do:**
+
 ```sh
 SG_ID=$(aws ec2 create-security-group --group-name web-sg --description "Web access" --vpc-id "$VPC_ID" --query 'GroupId' --output text)  # create sg
 aws ec2 authorize-security-group-ingress --group-id "$SG_ID" --protocol tcp --port 80 --cidr 0.0.0.0/0   # allow http
@@ -85,6 +93,7 @@ aws ec2 authorize-security-group-ingress --group-id "$SG_ID" --protocol tcp --po
 ```
 
 **Check:**
+
 ```sh
 aws ec2 describe-security-groups --group-ids "$SG_ID"  # inspect rules
 ```
@@ -96,6 +105,7 @@ aws ec2 describe-security-groups --group-ids "$SG_ID"  # inspect rules
 **What to do:** Remove dependencies from inside out before deleting the VPC.
 
 **How to do:**
+
 ```sh
 aws ec2 delete-security-group --group-id "$SG_ID"                                      # delete sg
 aws ec2 disassociate-route-table --association-id "$ASSOC_ID"                          # unlink subnet
@@ -108,6 +118,7 @@ aws ec2 delete-vpc --vpc-id "$VPC_ID"                                           
 ```
 
 **Check:**
+
 ```sh
 aws ec2 describe-vpcs                      # confirm vpc gone
 ```
@@ -116,15 +127,15 @@ aws ec2 describe-vpcs                      # confirm vpc gone
 
 ## Parts & Flags Explained
 
-| Part / Flag | Meaning |
-| --- | --- |
-| `eval "$(floci aws env -o text)"` | Connect terminal to Floci |
-| `--cidr-block 10.0.0.0/16` | IP range for VPC |
-| `0.0.0.0/0` | All IPv4 addresses (internet) |
-| `--filters` | Filter describe output |
-| `create-internet-gateway` | Create public network gateway |
-| `create-route-table` | Create routing rules table |
-| `associate-route-table` | Attach route table to subnet |
-| `authorize-security-group-ingress` | Open inbound firewall port |
-| `--protocol tcp --port 80` | Allow TCP port 80 (HTTP) |
-| `--query` / `--output text` | Extract one plain ID |
+| Part / Flag                          | Meaning                       |
+| ------------------------------------ | ----------------------------- |
+| `eval "$(floci aws env -o text)"`  | Connect terminal to Floci     |
+| `--cidr-block 10.0.0.0/16`         | IP range for VPC              |
+| `0.0.0.0/0`                        | All IPv4 addresses (internet) |
+| `--filters`                        | Filter describe output        |
+| `create-internet-gateway`          | Create public network gateway |
+| `create-route-table`               | Create routing rules table    |
+| `associate-route-table`            | Attach route table to subnet  |
+| `authorize-security-group-ingress` | Open inbound firewall port    |
+| `--protocol tcp --port 80`         | Allow TCP port 80 (HTTP)      |
+| `--query` / `--output text`      | Extract one plain ID          |

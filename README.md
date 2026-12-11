@@ -1,6 +1,6 @@
 # AWS Floci
 
-Setup: [Install](Setup/README.md) · [Start & Stop](Setup/Start-Stop.md) · [Troubleshooting](Setup/Troubleshooting.md)
+Setup: [Install](Setup/README.md) · [Start &amp; Stop](Setup/Start-Stop.md) · [Troubleshooting](Setup/Troubleshooting.md)
 
 ## Daily Commands
 
@@ -24,7 +24,7 @@ floci aws stop --remove                # stop floci
 ### [Phase-01: Cloud Infrastructure](Phase-01/README.md)
 
 - [X] **01. IAM** — Identity and Access Management ([README](Phase-01/01-IAM/README.md) · [Tasks](Phase-01/01-IAM/Tasks.md) · [Commands](Phase-01/01-IAM/Commands.md))
-- [ ] **02. VPC** — Virtual Private Cloud ([README](Phase-01/02-VPC/README.md) · [Tasks](Phase-01/02-VPC/Tasks.md) · [Commands](Phase-01/02-VPC/Commands.md))
+- [X] **02. VPC** — Virtual Private Cloud ([README](Phase-01/02-VPC/README.md) · [Tasks](Phase-01/02-VPC/Tasks.md) · [Commands](Phase-01/02-VPC/Commands.md))
 - [ ] **03. EC2** — Virtual Servers ([README](Phase-01/03-EC2/README.md) · [Tasks](Phase-01/03-EC2/Tasks.md) · [Commands](Phase-01/03-EC2/Commands.md))
 - [ ] **04. EBS** — Block Storage ([README](Phase-01/04-EBS/README.md) · [Tasks](Phase-01/04-EBS/Tasks.md) · [Commands](Phase-01/04-EBS/Commands.md))
 
